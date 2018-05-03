@@ -342,6 +342,21 @@ hive (hivelab)> SELECT ss_sold_time_sk, ss_item_sk, SUM(ss_quantity) AS
 #### ORC
 
 
+최신데이터는 잘게 쪼개서 저장하고 과거 데이터는 크게 크게 해서 union all 로 같이 보는게 하나의 방법이다
+
+트랜잭션 설정이 된 테이블의 경우 업데이트를 하는 경우 원본 파일은 건드리지 않고 delta 파일을 따로 두고 조회할 때 merge 해서 보여준다
+
+
+#### SQL on Hadoop
+- Google Dremel
+- Nested data 를 columnar 포맷으로 저장 : parquet 포맷
+- 목적 : interactive, 응답속도를 빠르게 하기 위해
+
+#### Presto
+- Storage Connector : 기존 DBMS 커넥션을 모두 지원하는게 가장 큰 장점
+- 이기종 DB 에서 데이터를 읽어다가 join 을 할 수 있음.
+- Presto and Hive : Metastore 를 공유함
+- HIVE 는 batch, Presto 는 응답속도 빨리 필요한 곳에 사용
 
 
 
