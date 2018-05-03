@@ -99,8 +99,11 @@ set hive.cli.print.current.db=true;
 ### HIVE DDL
 https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DDL
 
+~~~
 hive (hivelab)> load data local inpath '/home/teamsk/Hivelab/pageview.csv' into table pageview;
+~~~
 
+~~~
 hive (hivelab)> select * from pageview;
 OK
 pageview.viewtime	pageview.userid	pageview.page_url	pageview.referrer_url	pageview.ip
@@ -108,19 +111,25 @@ NULL	NULL	NULL	NULL	NULL
 NULL	NULL	NULL	NULL	NULL
 NULL	NULL	NULL	NULL	NULL
 NULL	NULL	NULL	NULL	NULL
+~~~
 
+~~~
 hive (hivelab)> truncate table pageview;
 OK
 Time taken: 0.401 seconds
 hive (hivelab)> select * from pageview;
 OK
 Time taken: 0.139 seconds
+~~~
 
+~~~
 hive (hivelab)> load data inpath '/user/teamsk/pageview.csv' into table pageview;
 Loading data to table hivelab.pageview
 OK
 Time taken: 0.585 seconds
+~~~
 
+~~~
 hive (hivelab)> select * from pageview;
 OK
 pageview.viewtime	pageview.userid	pageview.page_url	pageview.referrer_url	pageview.ip
@@ -129,50 +138,65 @@ NULL	NULL	NULL	NULL	NULL
 NULL	NULL	NULL	NULL	NULL
 NULL	NULL	NULL	NULL	NULL
 Time taken: 0.155 seconds, Fetched: 4 row(s)
+~~~
 
 # 최신 BigData Eng. 이슈.
 https://dataengweekly.com/
 
 ### DB connection configuration
+~~~
 jdbc:hive2://localhost:10000/
 teamsk/teamsk
+~~~
 
 ### beeline cli 를 사용해도 됨
+~~~
 teamsk@teamsk-VirtualBox:~/Sparklab/apache-hive-2.3.3-bin/bin$ ./beeline 
 Enter username for jdbc:hive2://localhost:10000: teamsk
 Enter password for jdbc:hive2://localhost:10000: ******
-
+~~~
 
 
 스키마 정의는 반드시 해야 한다
 언제 정하냐의 차이일 뿐이다
 
+~~~
 LOAD DATA LOCAL INPATH '/home/teamsk/Hivelab/pageview_part1.tsv' OVERWRITE
 INTO TABLE pageview_part PARTITION (dt='20150101', country='us');
+~~~
 
 임의에 디렉토리 만들고 put 해도 조회가 되지 않는다.
+~~~
 dfs -mkdir -p /user/hive/warehouse/hivelab.db/pageview_part/dt=20150101/country=china;
 dfs -put /home/teamsk/Hivelab/pageview_part2.tsv /user/hive/warehouse/hivelab.db/pageview_part/dt=20150101/country=china/;
 select * from hivelab.pageview_part;
+~~~
 왜 파시션 메타 정보가 없으므로, 아래와 같이 메타정보를 추가해 줘야 조회가 가능하다
+~~~
 alter table pageview_part ADD IF NOT EXISTS PARTITION(dt='20150101', country='china');
+~~~
 
-
+~~~
 dfs -mkdir -p /user/hive/warehouse/hivelab.db/pageview_part/dt=20150101/country=korea;
 dfs -put /home/teamsk/Hivelab/pageview_part3.tsv /user/hive/warehouse/hivelab.db/pageview_part/dt=20150101/country=korea/;
 select * from pageview_part where dt='20150101' and country='korea';
+~~~
+
 이렇게 하면 당연히 조회 않되는데 아래 명령어를 통해 파시션을 복구하는 명령어를 날리는 방법으로 메타 정보를 수정하는 방식이 있음. 하지만 데이터가 너무 많으면 해당 명령어 수행시간이 너무 오래 걸리는 단점이 있음.
 
+~~~
 msck repair table pageview_part;
 select * from pageview_part where dt='20150101' and country='korea'; -- 이제 조회됨
-
+~~~
 
 dynamic patitioning 기능이 있다
 들어오는 데이터를 기반으로 알아서 partition 을 나눠주는 기능이 있는데, 일일이 나눠주지 않아도 되는 기능임
 단 이때는 MapReduce 가 돌아가야 함. 이전에 alter table 로 partition 하는 방법은 MapReduce 가 돌아가진 않음.
 
+~~~
 alter table pageview_part_stg DROP IF EXISTS PARTITION(dt = '20150101');
 select * from pageview_part_stg WHERE dt = '20150101';
+~~~
 
 굉장히 많이 쓰는 컬럼을 bucketting 을 한다. join 하는 속도를 높이기 위해서, 결국 shuffle 과 유사한 기능을 하는 것이 bucket 이다. reducer 가 머지 직전까지 작업한 것 = join key 가 정해져 있다
 그렇지 않으면 낭비겠죠
@@ -196,11 +220,13 @@ HIVE 의 경우 correlation query 는 아직 지원 않함, 현재 개발중
 
 #### Multiple inserts
 SELECT 해서 INSERT 도 하고 File 로도 떨구고 할수 있다.
+~~~
 hive> FROM pageview_stg
 INSERT OVERWRITE TABLE pageview_stable SELECT *
 INSERT OVERWRITE DIRECTORY '/user/teamsk/
 avg_viewtime' SELECT userid, avg(viewtime) GROUP BY
 userid;
+~~~
 
 
 #### RLIKE
