@@ -304,6 +304,18 @@ SELECT ticker, date_, volumn_for_the_day, sum(volumn_for_the_day) OVER
 (PARTITION BY ticker ORDER BY date_) AS running_total FROM stocks;
 ~~~
 
+#### Data warehouse
+- 온라인 transaction 을 처리하는 데이터가 아니다. 즉 운영중에 바로 사용하는게 아니다
+- 특정 주제 범위를 가지고 모델링하는 것이다
+- OLTP : 현재 운영에 촛점, 최신 데이터 위주로 가지고 처리, application 특성에 맞춰
+- OLAP : 과거 모든 데이터를 다 가지고 처리, summary, aggregation, 분석에 유연한 구조로
+
+#### Enterprise Data warehouse
+- 전사 데이터를 수집해서 각 부서에 피드백 주는 방식
+
+#### Data Mart
+- 각 부서에서 Mart 를 구성하고 전사 데이터를 추가로 받아 구성하는 방식
+- 네트웍 운영정보랑 고객 정보랑 join 할 필요가 없다
 
 
 
