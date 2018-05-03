@@ -215,6 +215,12 @@ Hadoop 에서 order by 하게 되면 MapReduce 를 2번하게 되는데 첫번�
 
 HIVE 의 경우 correlation query 는 아직 지원 않함, 현재 개발중
 
+#### subquery
+
+#### cogroup
+
+#### View
+
 #### CTAS
 분석용으로 데이터를 말아놓는 테이블, temporary table 은 자신만 볼수 있는 것과 차별됨
 
@@ -231,9 +237,11 @@ userid;
 
 #### RLIKE
 ~~~
-      Input out rows
-UDIS   1 vs 1
+    Input | out rows
+UDFS   1 vs 1
 UDAF   n vs 1
+UDTFs  1 vs n
+PTFs   m vs n
 ~~~
 
 ### Operators
