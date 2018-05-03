@@ -206,6 +206,18 @@ RLIKE
 UDIS   1 vs 1
 UDAF   n vs 1
 
+### Operators
+
+#### collect
+collect_set 중복을 제거하고 
+collect_list 중복 제거 없이 리스트를 출력
+
+#### UDTFs
+single input -> multiple output rows
+array 로 된 파일을 group by 하기 위해서
+
+#### LATERAL VIEW
+array 를 다 펴서 볼수 있게 해주는 기능이므로 충분히 데이터를 줄여놓고 사용해야 함
 
 
 
