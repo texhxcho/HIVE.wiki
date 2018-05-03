@@ -262,6 +262,25 @@ hive (hivelab)> select * from (select 0) t LATERAL VIEW numeric_range(0, 10, 1) 
 - 기본적으로 fork 해서 별도 process 를 띄워서 socket 통신하는 방식이므로 매우 느리다
 - prototyping 할때이거나, python 라이브러리만 제공한다 할때 사용함
 
+~~~
+teamsk@teamsk-VirtualBox:~/Hivelab$ cat userid_referrer_url.py 
+import sys
+from urlparse import urlparse
+
+for line in sys.stdin:
+    line = line.strip()
+    (userid, referrer_url) = line.split('\t')
+    parsed_uri = urlparse(referrer_url)
+    domain = '{uri.netloc}'.format(uri=parsed_uri)
+    print '\t'.join([userid, domain])
+~~~
+
+~~~
+hive> ADD FILE userid_referrer_url.py;
+SELECT userid, count(distinct domain) AS n_domains FROM (SELECT
+TRANSFORM (userid, referrer_url) USING 'python userid_referrer_url.py' AS
+(userid, domain) FROM pageview_part) t1 GROUP BY userid;
+~~~
 
 
 
