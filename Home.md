@@ -204,10 +204,11 @@ userid;
 
 
 #### RLIKE
-
+~~~
       Input out rows
 UDIS   1 vs 1
 UDAF   n vs 1
+~~~
 
 ### Operators
 
