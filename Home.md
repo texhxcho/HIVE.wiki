@@ -1,7 +1,8 @@
 Welcome to the HIVE wiki!
+# Hadoop 개요
 structure - SQL => 그래야 optimization 을 할수 있다
 
-hadoop 의 메인 컴포넌트
+#### hadoop 의 메인 컴포넌트
 - HDFS
 - MapReduce
 
@@ -24,7 +25,7 @@ reduce - shuffle(repatition), reorganization 한다
          이 repatition 비용이 너무 비싸서 이걸 되도록 않하는게 optimization 임
 		 네트웍 비용과 재정렬, 머지등이 일어나므로 굉장히 비싼 작업임 
 
-MapReduce 제약사항
+### MapReduce 제약사항
 프로그래밍 추상화가 너무 적었다, 상대적으로
 - 즉 일일이 해줘야 함, 파일 인풋 아웃풋을 다 프로그래밍해야 해서(즉 데이터 엔지니어가 코딩을 해야 함)
 - hive 와 pig 가 맞붙었는데 ansi sql 을 지원하는 hive 가 살아남게 됨, 기존 데이터 관리 툴과 통합이 쉬워서
@@ -35,15 +36,15 @@ MapReduce 제약사항
 - disk base approach
 - 최근에 쓴걸 최근에 쓰기 때문에 메모리를 활용하는게 spark, Tez 임
 
-SQL Hadoop
-- SQL in Hadoop : Hive
+### SQL Hadoop
+#### SQL in Hadoop : Hive
   SQL 을 날리면 MapReduce 로 translation 되는 것
   Batch 성
   long query
   fact to fact join : Demension 테이블은 상점, fact 테이블은 sales 테이블을 말함, bigdata 에서도 fact to fact join 은 주로 피한다
                       hive 는 권장은 아니지만 fact to fact join 이 가능하다
 
-- SQL on Hadoop : Presto
+#### SQL on Hadoop : Presto
   impala(C++)
   hdfs 위에 존재하는 SQL, MapReduce 와 YARN 을 쓰지않고 쿼리를 사용함
   MPP(Massively Parallel Processing)는 서버 데몬이라 initialize 하는 시간이 없다, DBMS 와 같은 속도가 가능, interactive 함, 단 memory 를 너무 많이 들고 있다
@@ -55,17 +56,18 @@ in Hadoop 과 on Hadoop 은 상호보완관계 이다
 최근 Hive2 는 interactive 한 기능이 제공되고 있다
 Hive1.2 는 호환이 아주 잘되는 버전이라 아직도 널리 사용되고 있다
 
+# 실습셋팅
 VMWARE Guest OS 패스워드
 teamsk/1111
 
 
-HiveMetastore
+### HiveMetastore
 
 
-HCatalog
+### HCatalog
 
 
-Hive Data Model
+### Hive Data Model
 - database
 - table : set of column
 - Partition : 물리적으로 diretory  로 저장되어 path 가 다름(데이터 파일에 표시 되진 않음), performence 에서 최대 관심사
@@ -73,7 +75,7 @@ Hive Data Model
 - Buckets : join 을 빠르게 하기 위해, 특정 질의 결과가 빨라졌으면 좋겟다 할때(정형화가 가능할때) 성능 잇점을 위해 사용함
 
 
-Hive Data management
+### Hive Data management
 - managed table
   drop table 시 data 까지 날라감
 - external table
@@ -81,20 +83,20 @@ Hive Data management
   flume, kafka 로 데이터를 가져온 경우
   실수 방지용으로 모두 external table 을 만들기도 함
 
-Hive Data Type
+### Hive Data Type
 - Nestable Collections
   struct
   array   :  정규형을 위반한거라고 보면 되는데, readOnly 라 어차피 상관 없을 듯, 정규형이어야 하는게 update 때문인데, 리스트면 join 할 필요가 없게 된다(join 을 회피함), fact to fact join 인데 응답속도가 빠를수 있게 된다
   map
 
 
-실습
-hive cli 사용시 기본 설정
+# 실습
+### hive cli 사용시 기본 설정
 teamsk@teamsk-VirtualBox:~/Sparklab/apache-hive-2.3.3-bin/bin$ cat .hiverc 
 set hive.cli.print.header=true;
 set hive.cli.print.current.db=true;
 
-HIVE DDL
+### HIVE DDL
 https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DDL
 
 hive (hivelab)> load data local inpath '/home/teamsk/Hivelab/pageview.csv' into table pageview;
@@ -128,14 +130,14 @@ NULL	NULL	NULL	NULL	NULL
 NULL	NULL	NULL	NULL	NULL
 Time taken: 0.155 seconds, Fetched: 4 row(s)
 
-최신 BigData Eng. 이슈.
+# 최신 BigData Eng. 이슈.
 https://dataengweekly.com/
 
-
+### DB connection configuration
 jdbc:hive2://localhost:10000/
 teamsk/teamsk
 
-beeline cli 를 사용해도 됨
+### beeline cli 를 사용해도 됨
 teamsk@teamsk-VirtualBox:~/Sparklab/apache-hive-2.3.3-bin/bin$ ./beeline 
 Enter username for jdbc:hive2://localhost:10000: teamsk
 Enter password for jdbc:hive2://localhost:10000: ******
@@ -175,23 +177,24 @@ select * from pageview_part_stg WHERE dt = '20150101';
 굉장히 많이 쓰는 컬럼을 bucketting 을 한다. join 하는 속도를 높이기 위해서, 결국 shuffle 과 유사한 기능을 하는 것이 bucket 이다. reducer 가 머지 직전까지 작업한 것 = join key 가 정해져 있다
 그렇지 않으면 낭비겠죠
 
-Bucket Table definition
+### Bucket Table definition
 - distributed by
 - sorted by
 - clustered by = distributed + sorted
 
-Hive equi-join 만 가능
+#### Hive equi-join 만 가능
 
-
+#### order by
 HIVE 는 order by 를 전체로 하지는 않는다. 기본적으로 limit 를 사용한다
 total order by 는 사용하지 않음
 Hadoop 에서 order by 하게 되면 MapReduce 를 2번하게 되는데 첫번째는 분포조사를 한후 실제 sort 를 하게 된다
 
 HIVE 의 경우 correlation query 는 아직 지원 않함, 현재 개발중
 
-CTAS 분석용으로 데이터를 말아놓는 테이블, temporary table 은 자신만 볼수 있는 것과 차별됨
+#### CTAS
+분석용으로 데이터를 말아놓는 테이블, temporary table 은 자신만 볼수 있는 것과 차별됨
 
-Multiple inserts
+#### Multiple inserts
 SELECT 해서 INSERT 도 하고 File 로도 떨구고 할수 있다.
 hive> FROM pageview_stg
 INSERT OVERWRITE TABLE pageview_stable SELECT *
@@ -200,7 +203,7 @@ avg_viewtime' SELECT userid, avg(viewtime) GROUP BY
 userid;
 
 
-RLIKE
+#### RLIKE
 
       Input out rows
 UDIS   1 vs 1
