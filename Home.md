@@ -290,6 +290,23 @@ TRANSFORM (userid, referrer_url) USING 'python userid_referrer_url.py' AS
 (userid, domain) FROM pageview_part) t1 GROUP BY userid;
 ~~~
 
+#### WINDOWS
+~~~
+hive (hivelab)> select ticker, count(ticker) OVER (PARTITION BY ticker) as cnt FROM stocks limit 10;
+~~~
+performance better
+~~~
+hive (hivelab)> set hive.execution.engine=tez
+~~~
+
+~~~
+SELECT ticker, date_, volumn_for_the_day, sum(volumn_for_the_day) OVER
+(PARTITION BY ticker ORDER BY date_) AS running_total FROM stocks;
+~~~
+
+
+
+
 
 
 
