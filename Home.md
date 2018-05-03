@@ -318,7 +318,23 @@ SELECT ticker, date_, volumn_for_the_day, sum(volumn_for_the_day) OVER
 - 네트웍 운영정보랑 고객 정보랑 join 할 필요가 없다
 
 
+## Data modeling
+#### Roll-up
+- 도시 -> 국가로
+- 더 큰 개념으로 그룹핑
 
+#### Drill-down
+- Roll-up 의 반대 개념
+- 더 작은 개념으로 그룹핑
+
+#### Slice and dice
+
+#### GROUPING SET clause
+~~~
+hive (hivelab)> SELECT ss_sold_time_sk, ss_item_sk, SUM(ss_quantity) AS
+              > sum_ss_quantity FROM store_sales GROUP BY ss_sold_time_sk,
+              > ss_item_sk GROUPING SETS ( (ss_sold_time_sk, ss_item_sk), ss_item_sk);
+~~~
 
 
 
