@@ -249,8 +249,18 @@ array 로 된 파일을 group by 하기 위해서
 #### LATERAL VIEW
 array 를 다 펴서 볼수 있게 해주는 기능이므로 충분히 데이터를 줄여놓고 사용해야 함
 
+#### macro
+~~~
+hive (hivelab)> CREATE TEMPORARY MACRO SIGMOID (x DOUBLE) 1.0 / (1.0 + EXP(-x));
+hive (hivelab)> CREATE TEMPORARY FUNCTION numeric_range AS 'brickhouse.udf.collect.NumericRange';
+hive (hivelab)> select * from (select 0, 1) t LATERAL  VIEW numeric_range(0, 100, 1) tb AS seq;
 
+hive (hivelab)> select * from (select 0) t LATERAL VIEW numeric_range(0, 10, 1) tb AS seq;
+~~~
 
+#### Streamings
+- 기본적으로 fork 해서 별도 process 를 띄워서 socket 통신하는 방식이므로 매우 느리다
+- prototyping 할때이거나, python 라이브러리만 제공한다 할때 사용함
 
 
 
