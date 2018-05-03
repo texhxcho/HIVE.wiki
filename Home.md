@@ -336,7 +336,10 @@ hive (hivelab)> SELECT ss_sold_time_sk, ss_item_sk, SUM(ss_quantity) AS
               > ss_item_sk GROUPING SETS ( (ss_sold_time_sk, ss_item_sk), ss_item_sk);
 ~~~
 
+#### Columnar
+- compression 에 용이, 포맷이 숫자면 숫자 문자열이면 문자로 포멧이 같으므로
 
+#### ORC
 
 
 
