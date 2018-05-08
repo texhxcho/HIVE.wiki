@@ -1,4 +1,8 @@
 Welcome to the HIVE wiki!
+
+# 강의 자료
+[강의pdf](https://elicestatic2.azureedge.net/api/file/e737da8ad25a4b208ec667ad37835130?sv=2017-04-17&sr=b&rscc=public%2C+max-age%3D10800&rscd=inline%3B+filename%3D%22Hive%25EB%25A5%25BC%2520%25ED%2599%259C%25EC%259A%25A9%25ED%2595%259C%2520%25EB%258D%25B0%25EC%259D%25B4%25ED%2584%25B0%2520%25EC%25B2%2598%25EB%25A6%25AC%2520%25EC%258B%25A4%25EC%258A%25B5_%25EA%25B0%2595%25EC%259D%2598%25EC%259E%2590%25EB%25A3%258C.pdf%22&rsct=application%2Fpdf&st=2018-05-08T02%3A50%3A00Z&se=2018-05-08T06%3A10%3A00Z&sp=r&spr=https&sig=sZxJc6bZrg5ofUbEE1otGbPft%2BFSdFpqHUrvmlz9qPU%3D&filename=Hive%EB%A5%BC+%ED%99%9C%EC%9A%A9%ED%95%9C+%EB%8D%B0%EC%9D%B4%ED%84%B0+%EC%B2%98%EB%A6%AC+%EC%8B%A4%EC%8A%B5_%EA%B0%95%EC%9D%98%EC%9E%90%EB%A3%8C.pdf)
+
 # Hadoop 개요
 structure - SQL => 그래야 optimization 을 할수 있다
 
